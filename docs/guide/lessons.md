@@ -8,9 +8,6 @@ The curriculum has 17 families, labelled T0–T16, and **146 required distinctio
 These are coverage obligations, not a count of screens. One lesson may establish
 several related distinctions; several examples may be needed for one distinction.
 
-Pieces use 5×5 patterns. The other side uses the same pattern with black and
-white exchanged. Worked examples establish which piece each pattern represents.
-
 ## The learning path
 
 | Family | Subject | Obligations |
