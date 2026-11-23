@@ -2,12 +2,12 @@
 import hashlib
 from .document import decode_document, encode_document
 
-REVISION = 'rotated-5x5-v1'
+REVISION = 'rotated-5x5-v2'
 
 # Internal piece order is pawn, knight, bishop, rook, queen, king.
 WHITE_ROWS = (
     ('00100', '00100', '00100', '00100', '11111'),
-    ('00111', '00100', '01100', '11111', '11111'),
+    ('11100', '00100', '00110', '11111', '11111'),
     ('00100', '00100', '01110', '11111', '11111'),
     ('10001', '10001', '10001', '11111', '11111'),
     ('10101', '10101', '11111', '11111', '11111'),

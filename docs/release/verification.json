@@ -54,17 +54,17 @@
   "canonical_forms": {
     "bin": {
       "bytes": 524288,
-      "sha256": "3064d1cb7f7ccca2d57309527f684f27c6c219e9fca0858b86f60884ce30cf7d",
+      "sha256": "036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3",
       "path": "GOLDEN-BOARD.bin"
     },
     "txt": {
       "bytes": 4194305,
-      "sha256": "93cfccfdb2ce90cec1dbf5df1b38d59f6fdd87ffdb8320fa17a35f4d641f3717",
+      "sha256": "ec1fdb24e49b0b27179da31d77ae904b55b5f720d6e0d163adcf57828c2ebf27",
       "path": "GOLDEN-BOARD.txt"
     },
     "png": {
-      "bytes": 127054,
-      "sha256": "5cc43db1a3e5216fcfaee73f834586d4a94656dae4d9cd88f525908652eec978",
+      "bytes": 127058,
+      "sha256": "c34bd9af13279f87a9bbaf2a66d010b8331de1ef3f290f267d10f89152169043",
       "path": "GOLDEN-BOARD.png"
     }
   },
@@ -75,19 +75,19 @@
     },
     "2": {
       "bytes": 93017,
-      "sha256": "821ae9ca76b6bee862de6444871448daadde0317b70088fbf47e256248e0715b"
+      "sha256": "931c1a8be0524d6bf24296015c1101021251a00fc5ac8a529115548d763c0eaa"
     },
     "3": {
       "bytes": 35296,
-      "sha256": "ca1ca688dc987dfff8b803c0113a45e87bab45ed470b10e12067db55d8cfc8bb"
+      "sha256": "e455992fc5fea09abbfa6e62d7a1c86c3ad416bc6e93759727a2279d508b01d2"
     },
     "4": {
       "bytes": 195452,
-      "sha256": "2a4dcec0ae41ec1d9358c8d07248dff384fd3185f382a9370992387f1e51d435"
+      "sha256": "5803047e91c8e07bbdbb40140aaf912c938baa8d4f8b7a41bae3c9509567d2ce"
     },
     "5": {
       "bytes": 169171,
-      "sha256": "78a7e3d5af74d3ae3888c3374f676cbc9f38a169e2c9b7f9318b4b90280fe886"
+      "sha256": "a2c1e3031d318da6513077db5a65e26ce350affa892c2feaa6e09be39d69d112"
     }
   },
   "content": {
@@ -103,6 +103,6 @@
   "historical_limits": "Finite, prior-informed model demonstrations with declared source, own-work and template assistance. Original model, mode and complete outer history are partly unverified. Recipient results apply to their original observations. Native checks cover the bounded-field bootstrap and rotated piece glyphs.",
   "bootstrap_layout": "bootstrap-field-boundaries-2",
   "engineering_revision": 9,
-  "piece_glyph_style": "rotated-5x5-v1",
-  "piece_glyph_palette_sha256": "ff53f5a6e2abf6bb6d298d88eaae3d2a9e2b350fa6d65ab6ff8d694a707b0d59"
+  "piece_glyph_style": "rotated-5x5-v2",
+  "piece_glyph_palette_sha256": "af24c189f89668f925a723a6cbe615bf1121d60ec86097a730717502b71b0a04"
 }

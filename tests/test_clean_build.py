@@ -33,10 +33,10 @@ class CleanBuildTests(unittest.TestCase):
             self.assertEqual(r['used_payload_bytes']+r['reserve_bytes'],507904)
             expected = {
                 '1': (13245, '7daf1b687c18826243ae21772debb863056fa02cda285037ce20cfddac401f4a'),
-                '2': (93017, '821ae9ca76b6bee862de6444871448daadde0317b70088fbf47e256248e0715b'),
-                '3': (35296, 'ca1ca688dc987dfff8b803c0113a45e87bab45ed470b10e12067db55d8cfc8bb'),
-                '4': (195452, '2a4dcec0ae41ec1d9358c8d07248dff384fd3185f382a9370992387f1e51d435'),
-                '5': (169171, '78a7e3d5af74d3ae3888c3374f676cbc9f38a169e2c9b7f9318b4b90280fe886'),
+                '2': (93017, '931c1a8be0524d6bf24296015c1101021251a00fc5ac8a529115548d763c0eaa'),
+                '3': (35296, 'e455992fc5fea09abbfa6e62d7a1c86c3ad416bc6e93759727a2279d508b01d2'),
+                '4': (195452, '5803047e91c8e07bbdbb40140aaf912c938baa8d4f8b7a41bae3c9509567d2ce'),
+                '5': (169171, 'a2c1e3031d318da6513077db5a65e26ce350affa892c2feaa6e09be39d69d112'),
             }
             self.assertEqual(set(r['documents']), set(expected))
             for ident, (size, digest) in expected.items():
@@ -47,7 +47,7 @@ class CleanBuildTests(unittest.TestCase):
                     masks = tuple(bytes(records[i]['mask']).hex() for i in range(32, 44) if i in records)
                     self.assertEqual(masks, () if ident == '1' else EXPECTED_MASK_HEX)
             self.assertEqual(r['artifact_sha256'],
-                             '3064d1cb7f7ccca2d57309527f684f27c6c219e9fca0858b86f60884ce30cf7d')
+                             '036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3')
             self.assertEqual(r['reserve_bytes'],1395)
             self.assertEqual(sum(r['cell_ledger'].values()),4194304)
             self.assertTrue(r['player']['foundation']['passive_without_response'])

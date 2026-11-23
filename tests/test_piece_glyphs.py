@@ -10,8 +10,8 @@ from golden_board.piece_glyphs import apply_piece_glyphs
 # Independent literal masks in piece-ID order:
 # pawn, knight, bishop, rook, queen, king.
 EXPECTED_MASK_HEX = (
-    '21084f80', '3919ff80', '211dff80', '8c63ff80', 'ad7fff80', '76ffff80',
-    'f9084200', 'ffcc4e00', 'ffdc4200', 'ffe31880', 'ffff5a80', 'ffffb700',
+    '21084f80', 'e10dff80', '211dff80', '8c63ff80', 'ad7fff80', '76ffff80',
+    'f9084200', 'ffd84380', 'ffdc4200', 'ffe31880', 'ffff5a80', 'ffffb700',
 )
 
 
@@ -68,8 +68,8 @@ class PieceGlyphTests(unittest.TestCase):
         masks = b''.join(bytes(document['records'][ident]['mask']) for ident in range(32, 44))
         self.assertEqual(piece_glyphs.PALETTE_SHA256, hashlib.sha256(masks).hexdigest())
         self.assertEqual(piece_glyphs.PALETTE_SHA256,
-                         'ff53f5a6e2abf6bb6d298d88eaae3d2a9e2b350fa6d65ab6ff8d694a707b0d59')
-        self.assertEqual(piece_glyphs.REVISION, 'rotated-5x5-v1')
+                         'af24c189f89668f925a723a6cbe615bf1121d60ec86097a730717502b71b0a04')
+        self.assertEqual(piece_glyphs.REVISION, 'rotated-5x5-v2')
 
 
 if __name__=='__main__':unittest.main()
