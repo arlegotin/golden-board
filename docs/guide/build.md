@@ -103,8 +103,11 @@ uses the existing binary PNG renderer and refuses an existing output directory.
 It also writes `bootstrap-first-frames.png` and `golden-board-fragment.png`, the
 exact PNG crops used by the README. The five guide images belong in
 `docs/guide/images/bootstrap-clarity/`; the two crops belong in `assets/` under
-their underscore-separated README filenames. Regression checks compare every
-committed image with these generated views.
+their underscore-separated README filenames. The tool also writes
+`lesson-example.png`, the complete worked pawn-capture frame from document 3,
+page 3111, seek 5. Its 23 × 10 glyph grid uses seven-bit slots, enlarged six
+times, and belongs at `assets/lesson_example.png`. Regression checks compare
+every committed image with these generated views.
 
 ## Inspect and operate documents offline
 

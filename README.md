@@ -117,7 +117,7 @@ It also includes examples, exercises with feedback, and 64 complete games that t
 Here's an example of a lesson featuring a pawn capture. While it may look simple and familiar, reaching this point requires decoding and interpreting several layers of the message:
 
 <p align="center">
-  <img src="assets/lesson_example.webp">
+  <img src="assets/lesson_example.png" alt="Worked pawn capture from the Golden Board lesson">
 </p>
 
 ## How I Chose the Games
