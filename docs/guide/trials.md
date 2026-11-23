@@ -35,7 +35,7 @@ or unrun/superseded checkpoints. No total is invented here.
 | p36 general attempts | Six finite applications supported general attempted-move/both-side focal teaching | [Successor](../history/experiments.md#king-safety-and-retained-state) |
 | c0038 integrated campaign | Most component results were exact; a primary-view error and diagnostic defects left the campaign partial | [Disposition](../history/experiments.md#presentation-roles) |
 | p44 presentation successor | Prospectively corrected source/template contract supported a composed finite interpretation; original errors remained | [Findings](../history/experiments.md#presentation-roles) |
-| p46 final glyphs | Verified actual role/mask bindings and current-content applications, with declared inherited numeric evidence | [Glyph analysis](../history/experiments.md#glyphs-and-grammar) |
+| p46 complemented glyphs | Verified role/mask bindings and applications for the palette used in that trial, with declared inherited numeric evidence | [Glyph analysis](../history/experiments.md#glyphs-and-grammar) |
 | p47 simplified grammar | Actual current-format reconstruction analyzed before final layout adoption | [Analysis](../history/experiments.md#glyphs-and-grammar) |
 | p48 earlier layout | Unchanged submitted decoder reproduced the retained document bodies in all 16 clean presentations plus no-LF, refusing five invalid inputs | [Analysis](../history/experiments.md#raw-reconstruction), [conditions](../history/experiments.md#raw-reconstruction) |
 
@@ -46,9 +46,8 @@ Successful later investigations do not erase failed hypotheses or old scores.
 
 ## Historical raw reconstruction: what was actually checked
 
-Recipient results refer to their recorded observations. The current bootstrap's
-construction, extraction and image checks are native verification; they do not
-establish recipient comprehension.
+Recipient results refer to their recorded observations. The current bootstrap
+and rotated piece glyphs have native construction, extraction and image checks.
 
 The p0048 reconstruction used an unchanged submitted decoder in fresh
 default-deny OS sandboxes,

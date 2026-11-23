@@ -27,9 +27,7 @@ def _audit(root,tool,request,destination):
     return json.loads(run.stdout)
 
 
-def build_clean(root:Path,destination:Path,*,piece_glyph_style=PIECE_STYLE):
-    if piece_glyph_style not in (None,PIECE_STYLE):
-        raise ValueError('Unknown piece glyph style.')
+def build_clean(root:Path,destination:Path):
     root,destination=root.resolve(),destination.resolve()
     if destination.exists():raise ValueError('Choose a fresh clean candidate destination; existing evidence is preserved.')
     destination.mkdir(parents=True)
@@ -37,10 +35,9 @@ def build_clean(root:Path,destination:Path,*,piece_glyph_style=PIECE_STYLE):
         generic=build_generic();foundation=build_foundation(root);practical=build_practical(root);advanced=build_advanced(root)
         _,anthology=load_anthology(root)
         anthology_fingerprint=hashlib.sha256(anthology).digest()
-        if piece_glyph_style is not None:
-            for product in (generic,foundation,practical,advanced):
-                product['document']=apply_piece_glyphs(product['document'])
-            anthology=apply_piece_glyphs(anthology)
+        for product in (generic,foundation,practical,advanced):
+            product['document']=apply_piece_glyphs(product['document'])
+        anthology=apply_piece_glyphs(anthology)
         cleanup={}
         for name,product in (('generic',generic),('foundation',foundation),('practical',practical),('advanced',advanced)):
             product['document'],cleanup[name]=clean_document(product['document'],advanced=name=='advanced',fingerprint=anthology_fingerprint)
@@ -116,10 +113,11 @@ def build_clean(root:Path,destination:Path,*,piece_glyph_style=PIECE_STYLE):
             'message_cleanup':cleanup,
             'canonical_exact':digest==json.loads((root/'artifacts/manifest.json').read_bytes())['forms']['bin']['sha256'],
             'serial_exact':True,'player':player,
-            'piece_glyph_style':piece_glyph_style or 'baseline',
-            'piece_glyph_palette_sha256':PALETTE_SHA256 if piece_glyph_style is not None else None,
+            'piece_glyph_style':PIECE_STYLE,
+            'piece_glyph_palette_sha256':PALETTE_SHA256,
             'inherited_evidence':{'anthology':'evidence/S03-shared-anthology/actual-summary.json','source':'evidence/S04-rules/actual-source.json.gz',
-                'reason':('Qualified baseline anthology imported through SHA-pinned header conversion; final palette retained, unused glyph definitions removed. Every surviving record, move tuple, frame and patch stays exact. Current grammar needs new raw evidence; retained teaching requires checked rendering/input/prerequisite parity.' if piece_glyph_style is not None else 'All6890packed moves checked against qualified tuples; glyphs/initials/patches/scores retained exactly, data packets changed. Source/SAN/Player unchanged; independent packed-field/playback checks replace no old legal qualification.'),
+                'reason':('The SHA-pinned anthology supplies move tuples, scores, initial frames and patches. '
+                    'The builder applies the current palette and prunes unused glyph definitions.'),
                 'anthology_sha256':sha(documents[2])},
             'input_files':{str(p.relative_to(root)):sha(p.read_bytes()) for p in paths},
             'pending':['Native build alone does not establish recipient or assembled-release qualification; consult current status and candidate-bound evidence.']}

@@ -128,11 +128,10 @@ complete frame extents and intermediate actions provide stronger evidence.
 
 ## Glyphs and grammar
 
-The final piece alphabet contains twelve 5×5 masks: six roles for each side.
-Opposite-side masks complement the meaningful 25 cells while unused padding stays
-zero. Role bindings, counterexamples and a complete short record were checked
-separately from inherited numeric interpretation. The public implementation and
-literal regression masks make the exact palette inspectable.
+Trial p46 used twelve 5 × 5 masks, six roles for each side. Opposite-side masks
+complemented the 25 bitmap cells and the packed padding bits were zero. The
+trial checked role bindings, counterexamples and a complete short record
+separately from inherited numeric interpretation.
 
 The final grammar removes unused revision fields and metadata from carried
 content. Development labels remain external. Only unused glyph definitions are

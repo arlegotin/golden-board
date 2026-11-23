@@ -8,13 +8,13 @@ are mechanical views; none is an independently authored replacement.
 |---|---:|---|
 | [GOLDEN-BOARD.bin](../../artifacts/GOLDEN-BOARD.bin) | 524,288 | Raw row-major packed bits, no file header |
 | [GOLDEN-BOARD.txt](../../artifacts/GOLDEN-BOARD.txt) | 4,194,305 | ASCII 0/1 for each cell, then LF |
-| [GOLDEN-BOARD.png](../../artifacts/GOLDEN-BOARD.png) | 127,045 | 2048², grayscale, one bit per pixel, black=1 |
+| [GOLDEN-BOARD.png](../../artifacts/GOLDEN-BOARD.png) | 127,054 | 2048², grayscale, one bit per pixel, black=1 |
 
 SHA-256 values are retained in [SHA256SUMS](../../artifacts/SHA256SUMS) and the
 [machine-readable manifest](../../artifacts/manifest.json). The binary hash is:
 
 ```text
-79af0160d24c033962322b9ecdbb4749e201ea65141e932b0aae212f1fefe68d
+3064d1cb7f7ccca2d57309527f684f27c6c219e9fca0858b86f60884ce30cf7d
 ```
 
 ## Reference identity

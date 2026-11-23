@@ -7,17 +7,17 @@
   "forms": {
     "bin": {
       "bytes": 524288,
-      "sha256": "79af0160d24c033962322b9ecdbb4749e201ea65141e932b0aae212f1fefe68d",
+      "sha256": "3064d1cb7f7ccca2d57309527f684f27c6c219e9fca0858b86f60884ce30cf7d",
       "path": "GOLDEN-BOARD.bin"
     },
     "txt": {
       "bytes": 4194305,
-      "sha256": "02867a2ae6cc57e01e82ec1db4a456db388fcee06983dbfcfa8ee77cb82433af",
+      "sha256": "93cfccfdb2ce90cec1dbf5df1b38d59f6fdd87ffdb8320fa17a35f4d641f3717",
       "path": "GOLDEN-BOARD.txt"
     },
     "png": {
-      "bytes": 127045,
-      "sha256": "49734c5118c85201dc4a4fc862716922ca9d75eaa3ae897bf0d96277ea78a30a",
+      "bytes": 127054,
+      "sha256": "5cc43db1a3e5216fcfaee73f834586d4a94656dae4d9cd88f525908652eec978",
       "path": "GOLDEN-BOARD.png"
     }
   },
@@ -28,20 +28,22 @@
     },
     "2": {
       "bytes": 93017,
-      "sha256": "2cfaf5ab439a840be07a52885e37af9fc04ea141877a658495ce31197d1178fd"
+      "sha256": "821ae9ca76b6bee862de6444871448daadde0317b70088fbf47e256248e0715b"
     },
     "3": {
       "bytes": 35296,
-      "sha256": "dbef46b9c9032161962a8434e81e327f6e3e30b824cd37b107c83d001bf7615b"
+      "sha256": "ca1ca688dc987dfff8b803c0113a45e87bab45ed470b10e12067db55d8cfc8bb"
     },
     "4": {
       "bytes": 195452,
-      "sha256": "7de2e936af0488a140aa60232e97378e859d529a35f744239d305d4571bb79e4"
+      "sha256": "2a4dcec0ae41ec1d9358c8d07248dff384fd3185f382a9370992387f1e51d435"
     },
     "5": {
       "bytes": 169171,
-      "sha256": "333088321041d1b23235c6e7d9ee2d52d9e5b4667fe9cb3a06226a7d4b7f8cab"
+      "sha256": "78a7e3d5af74d3ae3888c3374f676cbc9f38a169e2c9b7f9318b4b90280fe886"
     }
   },
-  "bootstrap_layout": "bootstrap-field-boundaries-2"
+  "bootstrap_layout": "bootstrap-field-boundaries-2",
+  "piece_glyph_style": "rotated-5x5-v1",
+  "piece_glyph_palette_sha256": "ff53f5a6e2abf6bb6d298d88eaae3d2a9e2b350fa6d65ab6ff8d694a707b0d59"
 }

@@ -46,9 +46,9 @@ asks the learner to predict or complete a result, with explicit carried feedback
 The passive route shows the full explanation without making a correct response
 the price of admission.
 
-The pieces use unfamiliar glyphs. Their identities emerge from setup, movement
-and repeated relationships. Names such as “bishop” and “knight” in this guide are
-our labels; the artifact does not depend on those words or familiar piece icons.
+Each piece type has two unfamiliar 5 × 5 glyphs, one for each side, related by a
+180° rotation. Their identities emerge from setup, movement and repeated
+relationships. The names “bishop” and “knight” are labels used in this guide.
 
 ## Distinctions the course cannot blur
 

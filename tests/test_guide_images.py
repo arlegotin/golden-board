@@ -138,4 +138,4 @@ class GuideImageTests(unittest.TestCase):
             self.assertNotEqual(self.generate(out).returncode, 0)
             self.assertEqual(before, {p.name: p.read_bytes() for p in out.iterdir()})
         self.assertEqual(hashlib.sha256((ROOT/'artifacts/GOLDEN-BOARD.bin').read_bytes()).hexdigest(),
-                         '79af0160d24c033962322b9ecdbb4749e201ea65141e932b0aae212f1fefe68d')
+                         '3064d1cb7f7ccca2d57309527f684f27c6c219e9fca0858b86f60884ce30cf7d')
