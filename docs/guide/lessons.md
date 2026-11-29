@@ -8,9 +8,6 @@ The curriculum has 17 families, labelled T0–T16, and **146 required distinctio
 These are coverage obligations, not a count of screens. One lesson may establish
 several related distinctions; several examples may be needed for one distinction.
 
-Pieces use 5×5 patterns. The other side uses the same pattern with black and
-white exchanged. Worked examples establish which piece each pattern represents.
-
 ## The learning path
 
 | Family | Subject | Obligations |
@@ -46,9 +43,9 @@ asks the learner to predict or complete a result, with explicit carried feedback
 The passive route shows the full explanation without making a correct response
 the price of admission.
 
-The pieces use unfamiliar glyphs. Their identities emerge from setup, movement
-and repeated relationships. Names such as “bishop” and “knight” in this guide are
-our labels; the artifact does not depend on those words or familiar piece icons.
+Each piece type has two unfamiliar 5 × 5 glyphs, one for each side, related by a
+180° rotation. Their identities emerge from setup, movement and repeated
+relationships. The names “bishop” and “knight” are labels used in this guide.
 
 ## Distinctions the course cannot blur
 

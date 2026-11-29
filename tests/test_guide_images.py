@@ -9,6 +9,9 @@ import tempfile
 import unittest
 import zlib
 
+from golden_board.clean_carrier import decode_serial
+from golden_board.document import decode_document
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -83,19 +86,56 @@ class GuideImageTests(unittest.TestCase):
                         start = (row*scale+dy)*width
                         self.assertEqual(actual[start:start+width],expected)
 
+    def test_readme_lesson_renders_the_complete_carried_capture(self):
+        bodies = decode_serial((ROOT/'artifacts/GOLDEN-BOARD.txt').read_bytes())['documents']
+        records = decode_document(bodies[3])['records']
+        trace = records[records[3111]['display']]
+        cells = list(records[trace['initial']]['cells'])
+        for step in trace['steps'][:5]:
+            for index, token in step:
+                cells[index] = token
+        self.assertEqual(len(cells), 230)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)/'views'
+            run = self.generate(output)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            image = output/'lesson-example.png'
+            self.assertTrue(image.is_file(), 'The guide renderer must emit the pawn-capture illustration')
+            width, height, actual = pixels(image)
+            self.assertEqual((width, height), (420, 966))
+            for index, token in enumerate(cells):
+                glyph = records[token]
+                rows, cols = glyph['rows'], glyph['cols']
+                mask = int.from_bytes(glyph['mask'], 'big')
+                top, left = divmod(index, 10)
+                expected = bytearray(42*42)
+                for bit in range(rows*cols):
+                    if mask & (1 << (8*len(glyph['mask'])-1-bit)):
+                        y, x = divmod(bit, cols)
+                        y = 6*(y+(7-rows)//2)
+                        x = 6*(x+(7-cols)//2)
+                        for dy in range(6):
+                            start = (y+dy)*42+x
+                            expected[start:start+6] = bytes([1])*6
+                tile = b''.join(actual[(top*42+y)*width+left*42:(top*42+y)*width+(left+1)*42]
+                                for y in range(42))
+                self.assertEqual(tile, expected, f'Carried tile {index} (glyph {token})')
+
     def test_checked_in_views_are_current_and_existing_outputs_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)/'views'
             run = self.generate(out)
             self.assertEqual(run.returncode, 0, run.stderr)
             before = {p.name: p.read_bytes() for p in out.iterdir()}
-            self.assertEqual(len(before), 7)
+            self.assertEqual(len(before), 8)
             for name, data in before.items():
                 target = ({'bootstrap-first-frames.png': ROOT/'assets/bootstrap_first_frames.png',
-                           'golden-board-fragment.png': ROOT/'assets/golden_board_fragment.png'}
+                           'golden-board-fragment.png': ROOT/'assets/golden_board_fragment.png',
+                           'lesson-example.png': ROOT/'assets/lesson_example.png'}
                           .get(name,ROOT/'docs/guide/images/bootstrap-clarity'/name))
                 self.assertEqual(data,target.read_bytes())
             self.assertNotEqual(self.generate(out).returncode, 0)
             self.assertEqual(before, {p.name: p.read_bytes() for p in out.iterdir()})
         self.assertEqual(hashlib.sha256((ROOT/'artifacts/GOLDEN-BOARD.bin').read_bytes()).hexdigest(),
-                         '79af0160d24c033962322b9ecdbb4749e201ea65141e932b0aae212f1fefe68d')
+                         '036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3')

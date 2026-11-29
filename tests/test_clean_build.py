@@ -2,13 +2,15 @@ from pathlib import Path
 import hashlib,json,tempfile,unittest
 from golden_board.clean_build import build_clean
 from golden_board.clean_carrier import decode_serial
+from golden_board.document import decode_document
+from tests.test_piece_glyphs import EXPECTED_MASK_HEX
 ROOT=Path(__file__).resolve().parents[1]
 
 class CleanBuildTests(unittest.TestCase):
     def test_actual_complete_content_retains146_and64_with_exact_player_routes(self):
         with tempfile.TemporaryDirectory(dir=ROOT/'build') as tmp:
             from golden_board.piece_glyphs import REVISION, PALETTE_SHA256
-            dest=Path(tmp)/'candidate';r=build_clean(ROOT,dest,piece_glyph_style=REVISION)
+            dest=Path(tmp)/'candidate';r=build_clean(ROOT,dest)
             # The post-transform bytes must be the identity named by EVERY
             # emitted binding, including per-product copies used for routes.
             all_bindings=json.loads((dest/'bindings.json').read_bytes())
@@ -29,10 +31,23 @@ class CleanBuildTests(unittest.TestCase):
             self.assertEqual((r['wire_version'],r['payload_capacity_bytes']),(9,507904))
             self.assertEqual((r['stored_sections'],r['logical_sections']),(6,6))
             self.assertEqual(r['used_payload_bytes']+r['reserve_bytes'],507904)
-            self.assertEqual(r['documents']['2']['bytes'],93017)
-            expected={'1': '7daf1b687c18826243ae21772debb863056fa02cda285037ce20cfddac401f4a', '2': '2cfaf5ab439a840be07a52885e37af9fc04ea141877a658495ce31197d1178fd', '3': 'dbef46b9c9032161962a8434e81e327f6e3e30b824cd37b107c83d001bf7615b', '4': '7de2e936af0488a140aa60232e97378e859d529a35f744239d305d4571bb79e4', '5': '333088321041d1b23235c6e7d9ee2d52d9e5b4667fe9cb3a06226a7d4b7f8cab'}
-            for ident,digest in expected.items():self.assertEqual(r['documents'][ident]['sha256'],digest)
-            self.assertEqual(r['artifact_sha256'],'79af0160d24c033962322b9ecdbb4749e201ea65141e932b0aae212f1fefe68d')
+            expected = {
+                '1': (13245, '7daf1b687c18826243ae21772debb863056fa02cda285037ce20cfddac401f4a'),
+                '2': (93017, '931c1a8be0524d6bf24296015c1101021251a00fc5ac8a529115548d763c0eaa'),
+                '3': (35296, 'e455992fc5fea09abbfa6e62d7a1c86c3ad416bc6e93759727a2279d508b01d2'),
+                '4': (195452, '5803047e91c8e07bbdbb40140aaf912c938baa8d4f8b7a41bae3c9509567d2ce'),
+                '5': (169171, 'a2c1e3031d318da6513077db5a65e26ce350affa892c2feaa6e09be39d69d112'),
+            }
+            self.assertEqual(set(r['documents']), set(expected))
+            for ident, (size, digest) in expected.items():
+                with self.subTest(document=ident):
+                    self.assertEqual(r['documents'][ident]['bytes'], size)
+                    self.assertEqual(r['documents'][ident]['sha256'], digest)
+                    records = decode_document((dest/f'documents/{ident}.bin').read_bytes())['records']
+                    masks = tuple(bytes(records[i]['mask']).hex() for i in range(32, 44) if i in records)
+                    self.assertEqual(masks, () if ident == '1' else EXPECTED_MASK_HEX)
+            self.assertEqual(r['artifact_sha256'],
+                             '036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3')
             self.assertEqual(r['reserve_bytes'],1395)
             self.assertEqual(sum(r['cell_ledger'].values()),4194304)
             self.assertTrue(r['player']['foundation']['passive_without_response'])

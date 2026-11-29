@@ -42,29 +42,29 @@
     },
     "fast": {
       "command": "./gb check fast",
-      "python_tests": 50,
+      "python_tests": 51,
       "javascript_exit": 0
     },
     "images": {
       "command": "./gb check integration",
       "exact_guide_pngs": 5,
-      "exact_readme_pngs": 2
+      "exact_readme_pngs": 3
     }
   },
   "canonical_forms": {
     "bin": {
       "bytes": 524288,
-      "sha256": "79af0160d24c033962322b9ecdbb4749e201ea65141e932b0aae212f1fefe68d",
+      "sha256": "036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3",
       "path": "GOLDEN-BOARD.bin"
     },
     "txt": {
       "bytes": 4194305,
-      "sha256": "02867a2ae6cc57e01e82ec1db4a456db388fcee06983dbfcfa8ee77cb82433af",
+      "sha256": "ec1fdb24e49b0b27179da31d77ae904b55b5f720d6e0d163adcf57828c2ebf27",
       "path": "GOLDEN-BOARD.txt"
     },
     "png": {
-      "bytes": 127045,
-      "sha256": "49734c5118c85201dc4a4fc862716922ca9d75eaa3ae897bf0d96277ea78a30a",
+      "bytes": 127058,
+      "sha256": "c34bd9af13279f87a9bbaf2a66d010b8331de1ef3f290f267d10f89152169043",
       "path": "GOLDEN-BOARD.png"
     }
   },
@@ -75,19 +75,19 @@
     },
     "2": {
       "bytes": 93017,
-      "sha256": "2cfaf5ab439a840be07a52885e37af9fc04ea141877a658495ce31197d1178fd"
+      "sha256": "931c1a8be0524d6bf24296015c1101021251a00fc5ac8a529115548d763c0eaa"
     },
     "3": {
       "bytes": 35296,
-      "sha256": "dbef46b9c9032161962a8434e81e327f6e3e30b824cd37b107c83d001bf7615b"
+      "sha256": "e455992fc5fea09abbfa6e62d7a1c86c3ad416bc6e93759727a2279d508b01d2"
     },
     "4": {
       "bytes": 195452,
-      "sha256": "7de2e936af0488a140aa60232e97378e859d529a35f744239d305d4571bb79e4"
+      "sha256": "5803047e91c8e07bbdbb40140aaf912c938baa8d4f8b7a41bae3c9509567d2ce"
     },
     "5": {
       "bytes": 169171,
-      "sha256": "333088321041d1b23235c6e7d9ee2d52d9e5b4667fe9cb3a06226a7d4b7f8cab"
+      "sha256": "a2c1e3031d318da6513077db5a65e26ce350affa892c2feaa6e09be39d69d112"
     }
   },
   "content": {
@@ -100,7 +100,9 @@
     "payload_bytes": 506509,
     "reserve_bytes": 1395
   },
-  "historical_limits": "Finite, prior-informed, source/own-work/template-assisted model demonstrations; original model/mode and complete outer history partly unverified; no causal or human learning claim. Recipient results refer to their original bootstrap observations. The bounded-field drawings have native verification only.",
+  "historical_limits": "Finite, prior-informed model demonstrations with declared source, own-work and template assistance. Original model, mode and complete outer history are partly unverified. Recipient results apply to their original observations. Native checks cover the bounded-field bootstrap and rotated piece glyphs.",
   "bootstrap_layout": "bootstrap-field-boundaries-2",
-  "engineering_revision": 9
+  "engineering_revision": 9,
+  "piece_glyph_style": "rotated-5x5-v2",
+  "piece_glyph_palette_sha256": "af24c189f89668f925a723a6cbe615bf1121d60ec86097a730717502b71b0a04"
 }

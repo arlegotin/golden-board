@@ -67,8 +67,9 @@ authors the explanation of move fields. [rehearsal_predicates.py](../../src/gold
 remains active despite its historical name: the advanced course uses these exact
 predicate checks. The complete inventory is [coverage.toml](../../content/coverage.toml).
 
-[piece_glyphs.py](../../src/golden_board/piece_glyphs.py) applies the final 5×5
-piece masks and colour complements. [message_cleanup.py](../../src/golden_board/message_cleanup.py)
+[piece_glyphs.py](../../src/golden_board/piece_glyphs.py) applies the canonical
+5 × 5 masks at piece IDs 32–43, deriving each second-side mask by rotating its
+first-side counterpart 180°. [message_cleanup.py](../../src/golden_board/message_cleanup.py)
 removes only unused glyph definitions and specified unused metadata. It preserves
 semantic zero values, record IDs, actual frames and feedback. These are established
 steps in final generation, not release-preparation edits to the board.

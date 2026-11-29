@@ -1,7 +1,5 @@
 """Piece masks preserve identities, content and canonical unused bits."""
 from copy import deepcopy
-from pathlib import Path
-import tempfile
 import unittest
 
 from golden_board.course_author import CourseAuthor
@@ -11,13 +9,9 @@ from golden_board.piece_glyphs import apply_piece_glyphs
 
 # Independent literal masks in piece-ID order:
 # pawn, knight, bishop, rook, queen, king.
-EXPECTED = (
-    ('00000','00100','00100','00100','00000'),
-    ('00000','00110','00100','01100','00000'),
-    ('00000','00100','00100','01110','00000'),
-    ('00000','01010','01010','01110','00000'),
-    ('00000','01010','00100','01110','00000'),
-    ('00000','00100','01010','01110','00000'),
+EXPECTED_MASK_HEX = (
+    '21084f80', 'e10dff80', '211dff80', '8c63ff80', 'ad7fff80', '76ffff80',
+    'f9084200', 'ffd84380', 'ffdc4200', 'ffe31880', 'ffff5a80', 'ffffb700',
 )
 
 
@@ -29,20 +23,19 @@ def fixture(use_pieces=True):
 
 
 class PieceGlyphTests(unittest.TestCase):
-    def test_exact_masks_role_order_and_complement_padding(self):
+    def test_exact_masks_role_order_rotation_and_zero_padding(self):
         doc=decode_document(apply_piece_glyphs(fixture()))
         masks=[]
-        for kind,rows in enumerate(EXPECTED):
-            expected=[int(v) for v in ''.join(rows)]
-            for side in range(2):
-                record=doc['records'][32+kind+6*side]
-                self.assertEqual((record['kind'],record['rows'],record['cols']),(1,5,5))
-                bits=[(v>>s)&1 for v in record['mask'] for s in range(7,-1,-1)]
-                self.assertEqual(bits[:25],[b^side for b in expected])
-                self.assertEqual(bits[25:],[0]*7)
-                masks.append(tuple(record['mask']))
-        self.assertEqual(len(set(masks)),12)
-        self.assertNotEqual(doc['records'][33]['mask'],doc['records'][34]['mask'])
+        for ident, expected in enumerate(EXPECTED_MASK_HEX, start=32):
+            record = doc['records'][ident]
+            self.assertEqual((record['kind'], record['rows'], record['cols']), (1, 5, 5))
+            self.assertEqual(bytes(record['mask']).hex(), expected, f'Glyph {ident}')
+            padded = f"{int.from_bytes(record['mask'], 'big'):032b}"
+            self.assertEqual(padded[25:], '0000000')
+            masks.append(padded[:25])
+        self.assertEqual(len(set(masks)), 12)
+        for white, black in zip(masks[:6], masks[6:]):
+            self.assertEqual(white[::-1], black)
 
     def test_only_piece_masks_change_same_size_and_idempotent(self):
         before=fixture();after=apply_piece_glyphs(before)
@@ -73,17 +66,10 @@ class PieceGlyphTests(unittest.TestCase):
         from golden_board import piece_glyphs
         document = decode_document(apply_piece_glyphs(fixture()))
         masks = b''.join(bytes(document['records'][ident]['mask']) for ident in range(32, 44))
-        self.assertIsNotNone(getattr(piece_glyphs, 'PALETTE_SHA256', None))
         self.assertEqual(piece_glyphs.PALETTE_SHA256, hashlib.sha256(masks).hexdigest())
-        self.assertEqual(piece_glyphs.REVISION, 'inverted-5x5-v1')
-
-    def test_unknown_build_style_refused_before_creating_output(self):
-        from golden_board.clean_build import build_clean
-        with tempfile.TemporaryDirectory() as tmp:
-            destination=Path(tmp)/'new'
-            with self.assertRaisesRegex(ValueError,'glyph style'):
-                build_clean(Path(__file__).resolve().parents[1],destination,piece_glyph_style='unknown')
-            self.assertFalse(destination.exists())
+        self.assertEqual(piece_glyphs.PALETTE_SHA256,
+                         'af24c189f89668f925a723a6cbe615bf1121d60ec86097a730717502b71b0a04')
+        self.assertEqual(piece_glyphs.REVISION, 'rotated-5x5-v2')
 
 
 if __name__=='__main__':unittest.main()
