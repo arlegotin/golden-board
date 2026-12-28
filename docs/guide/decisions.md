@@ -1,115 +1,71 @@
-# Design decisions and lessons learned
+# Design decisions
 
-The final structure follows observed constraints and explicit choices. This chapter
-separates why a choice was made from what its tests actually establish.
+## What does the reader have to know?
 
-## A generic document mechanism, rather than hidden chess
+The reader needs a way to follow references, draw a grid and change the
+contents of specified cells. That's enough to replay a game. The message carries
+both the move and the changes it makes to the picture. The generic player
+never needs to know how a knight moves.
 
-The carrier must teach its interpretation. Putting chess rules or generated
-answers inside the reader would make the software explain missing content on the
-artifact's behalf. The chosen record vocabulary therefore carries glyphs, frames,
-partial updates, numeric tables, pages, accepted responses and links. A Player
-knows only how to operate those records. Python computes chess while authoring;
-the resulting observations and feedback are serialized.
+This costs space, but it makes every position available for inspection.
+Comparing only the final board would miss an incorrect update that a later
+move happens to undo. The [builder](architecture.md) checks each frame and
+each available action against the [records](format.md).
 
-This costs space: every-ply playback is explicit, in addition to move tuples.
-It makes the display independently inspectable. Comparing only the final board
-would miss an incorrect intermediate patch later canceled by another update.
-The build audits each frame/action; [architecture](architecture.md) shows the
-boundary and [format](format.md) describes the records.
+## Why include the answers?
 
-## Manual micro-relay versus complete passive export
+An unfamiliar mark might mean “try again,” or the reader might be looking at
+the start of a different problem. Requiring a correct answer to advance would
+make a mistake about the interface a barrier to the rest of the course.
 
-The first per-frame interpretation relay was stopped after eight actual returns. Most work
-went into delivery and repeated source inspection, without a committed assessment.
-The [record](../history/experiments.md#relay-and-passive-teaching) explicitly leaves the teaching
-question open. Complete passive batches subsequently reduced delivery overhead
-and supported three finite applications. The lesson is that an assessment interface
-can obstruct investigation independently of the message's actual examples.
+Readers can select a response, change their mind, commit, inspect the feedback
+and retry. A passive route through the same material exposes the alternatives
+and explanations without requiring a response. Both routes use data in the
+message. The [trials](trials.md) use separate problems to test what readers
+can do on their own.
 
-Passive routes remain in the message itself. They expose prompt, alternatives,
-worked application, feedback and limitation without requiring a correct response
-to unlock the explanation. They are not host-generated explanations.
+## How can a picture explain a mistake?
 
-## Replicas and correction were an abandoned scope, not an impossibility
+Consider a move that would expose the player's king. Showing the exposed king helps
+explain the rejection. But that position never becomes the position in play.
+The lesson distinguishes the attempted move, the hypothetical board and the
+position the player keeps. [King safety](../history/experiments.md#king-safety-and-retained-state)
+is one place where readers can understand each picture yet confuse their roles.
 
-Early separated copies and recovery instruction addressed a different contract.
-Actual recipient integration eventually succeeded, but copies, reconciliation,
-additional teaching and physical layout consumed substantial space and complexity.
-The final contract uses clean observations and single-copy payload storage.
-The [scope change](../history/experiments.md#clean-input-scope) preserved complete
-teaching and every game while retiring damage guarantees.
+The same issue arises in [game playback](../history/experiments.md#presentation-roles).
+A record contains the whole game. A request can cover just its opening moves.
+A subsequent jump can show a particular event elsewhere. To check a reader's
+interpretation we need to know which of those views they are describing.
 
-The final CRC detects inconsistency; it never votes, fills missing bytes or uses
-plausible chess to repair content. Zero reserve is checked rather than treated as
-an extension point inside the final accepted candidate. Single-copy storage does
-not prohibit repeated worked examples or sharing identical inert records.
+## What makes a convincing example?
 
-## Capacity was measured at the complete-content boundary
+Two examples can end with the same checkmate and still tell us different
+things. A proof that offers the attacker a draw alongside a win makes a
+false promise about one of its choices. The [mating lesson](trials.md#can-you-win-and-does-your-proof-hold-up)
+shows the two proposals in consecutive steps. The last position alone cannot
+explain the different judgments.
 
-Sharing anthology records saved 31,283 bytes, but the replicated carrier still
-failed. Later fragmented clean sections exceeded1984 rows. Direct checked sections
-eliminated unnecessary fragment/row costs while preserving identity, ordering,
-lengths, checks and inventory. [Complete-fit evidence](../history/experiments.md#complete-fit)
-records this transition. No game cut or larger artifact was needed.
+Other claims call for different evidence. Legal moves and available draw
+claims have exact answers under the [practical rules](../../spec/chess.md).
+Material values of 1, 3, 3, 5 and 9 are rough guidance. Development, control of
+the center and king safety can inform a decision without proving which move
+is best. The [course](lessons.md) keeps these uses separate.
 
-Move tuples fit six origin bits, six destination bits and three promotion bits,
-with one unused high bit in a u16. The [packing implementation](../../src/golden_board/move_packing.py)
-and [independent masks audit](../../tools/audit-move-packing.mjs) compare all moves
-and literal playback. This simple representation was teachable using the existing
-numeric-record grammar. It did not introduce a compressed-code execution language.
+## What fits in the square?
 
-Literal history segments share common prefixes and retain explicit boundaries.
-The mechanism applies carried frames; it does not infer castling rights or count
-repetitions from a picture. The distinction saves space while preserving the
-occupancy/history contrasts essential to the chess profile.
+The [capacity ledger](message.md#what-fills-the-square) counts every picture,
+choice, feedback path, reference, check and game. Only six bytes remain.
+Several design choices make the full collection fit.
 
-## A failed action and its retained state need separate observations
+* A move uses six bits each for origin and destination and three for promotion.
+  One high bit remains unused in the two-byte value. The [packing code](../../src/golden_board/move_packing.py)
+  and [independent check](../../tools/audit-move-packing.mjs) cover every move.
+* Histories with common openings share those moves. Explicit boundaries preserve
+  the information needed for castling rights, en passant and repetition.
+* The five documents can run across row boundaries. Each section appears once.
+  The reader checks the inventory, lengths, checksums and six zero bytes at the
+  end. These checks can detect a mismatch. They cannot restore missing data.
 
-The king-safety series exposed rivals that specialized scalar results did not
-rule out. An attempted illegal move may leave the actual state unchanged while a
-diagnostic picture shows why the hypothetical move failed. Treating either view
-as the other yields plausible but wrong conclusions. Reusing a general attempt
-operation, preserving literal operand fields, and showing both-side focal probes
-supported six finite source-bound successor applications after those repairs.
-This was not a controlled comparison of teaching efficacy. [The failed branch](../history/experiments.md#king-safety-and-retained-state) and
-[successor analysis](../history/experiments.md#king-safety-and-retained-state) preserve that causal link.
-
-## Primary view, whole record and event view are different roles
-
-The c0038 integrated assessment had an incorrect primary-presentation interpretation
-although many component facts were exact. A complete record, current requested
-prefix and most recent event board cannot be substituted for one another. The
-later presentation contract made those roles and complete extents explicit before
-the affected successor assessment. Old failed answers were not rewritten.
-The [prospective gate audit](../history/experiments.md#presentation-roles) records the
-composed result and its assistance/condition limitations.
-
-## Exact rules versus limited heuristics
-
-Geometric control, legal movement, current draw-claim availability and common dead
-classes are exact under the declared practical profile. Material1/3/3/5/9,
-development, center and king-safety guidance are fallible conventions. A different
-legal move is not automatically bad. A finite mating line does not prove a forced
-win unless all relevant replies in the stated finite family are represented.
-
-The course excludes a universal deadness solver, automatic fivefold/75-move law,
-clocks and tournament procedures. These boundaries prevent convenience APIs from
-becoming inaccurate general chess claims. See [lessons](lessons.md) and [spec/chess](../../spec/chess.md).
-
-## Final appearance is fixed
-
-The final panels, miniature glyphs, piece masks and lack of carried revision
-labels define the canonical message. The current
-PNG and packed square are checked against the exact reference identities in
-the artifact manifest. Rendering choices are fixed properties of this message;
-changing them creates a different candidate.
-
-## Evidence cannot erase prior knowledge
-
-Fresh context cannot erase a model's pretrained chess knowledge. Correct answers
-must be separated from artifact-specific derivations, rival discrimination and
-allowed-input reproducibility. Continued, cooperative and template-assisted work
-are different conditions. Missing history limits claims even when code reruns.
-The [trials chapter](trials.md) reports those limitations without converting finite
-model demonstrations into human learning or universal comprehension.
+The [canonical files](artifacts.md) fix the panel layout, symbols and every
+cell of the square. A different drawing changes the message. Release numbers
+belong to the human documentation and Git tags.

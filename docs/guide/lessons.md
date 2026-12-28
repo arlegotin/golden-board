@@ -106,4 +106,4 @@ Next: [the games](games.md).
 
 References: [coverage inventory](../../content/coverage.toml),
 [practical chess contract](../../spec/chess.md),
-current interpretation audit (historical analysis in the record index).
+[how readers interpret a proof](trials.md#can-you-win-and-does-your-proof-hold-up).

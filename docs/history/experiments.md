@@ -5,6 +5,30 @@ source qualification, complete-course construction and model-based interpretatio
 checks. This account summarizes technical observations and their consequences.
 It does not present an independently rerunnable historical trial dataset.
 
+## Reading the evidence
+
+The early studies used three information conditions. **A** began with raw
+symbols and tested reconstruction. **B** tested interpretation and application
+using the verified output of a recipient's decoder. **C** examined guided use
+with English controls. The [teaching studies](../guide/trials.md) using the
+project's own decoder establish a separate starting point for interpretation.
+
+Protocol numbers include continuations, changes of scope and unrun proposals.
+They cannot be counted as independent trials. The table identifies the
+observations behind the technical findings below.
+
+| Study | Scope and limits |
+|---|---|
+| p0003, p0005 | Eight rounds of manual delivery stopped short of assessment. Complete passive delivery supported three cases in a continued session. |
+| p0011, c0017 | Shifted field boundaries and competing interpretations of availability survived apparently accurate decoding. |
+| p0023 | The mixed recovery study was canceled when the input contract changed. |
+| p31 | An ambiguous proof summary and omitted intermediate states left three answers unresolved. |
+| p32–p36 | Repeated king-safety probes exposed confusion over roles and retained state. Six applications of the general attempt operation followed. |
+| p0037 | The proposed guided checkpoint was superseded before use. |
+| c0038, p44 | A partial integrated result and a separate, assisted study of presentation roles. |
+| p46, p47 | Tests of a complemented glyph palette and reconstruction of a simplified grammar, each tied to its own materials. |
+| p48 | Raw reconstruction on an earlier layout, followed by mechanical checks of the recovered documents. |
+
 ## Relay and passive teaching
 
 A first interpretation interface returned one requested frame at a time. Basic
@@ -156,9 +180,11 @@ a generic runtime, with repository, donor, prior-output and network access denie
 It recovered exact content in all 16 clean transform/polarity presentations and
 the no-final-line-feed case, and refused five specified invalid inputs.
 
-The method found a unique normalization and separator, derived the reflected
-CRC polynomial from shift examples, tested checksum scope/initial/final conventions
-and byte orders, and matched section boundaries and reserve. Independent checks
+The method found a unique normalization, a 64-bit legend and a separator.
+It derived the reflected CRC polynomial from shift examples, tested eight
+combinations of checksum scope and initial and final values in both byte
+orders, and matched all six section boundaries and the 1,395-byte reserve
+in that observation. Independent checks
 compared 32,249 record projections/locations, 773,976 original boundary bits and
 469 animations containing 11,445 states, including all anthology states. Thus
 matching final digests were accompanied by intermediate-method checks.
@@ -183,6 +209,11 @@ obligations. The composed result is source/own-work/template-assisted finite
 application. Prior chess/geometric hypotheses, feedback and neutral routes were
 available. This supports the bounded artifact-specific applications, not causal
 learning or absence of all original outside assistance.
+
+That equality applies to the material in those studies. The raw reconstruction
+and reuse results do not cover the current mating lesson, its document length,
+checksums or bootstrap fields. The [chess comparisons](../guide/trials.md#how-readers-used-the-contrast)
+used complete decoded lessons and separate new applications.
 
 ## Guided interface
 

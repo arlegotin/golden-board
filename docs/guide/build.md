@@ -78,8 +78,7 @@ chess.js, compare every-ply state, then verify literal playback. This is stronge
 than a PGN hash or final-board comparison.
 
 Other focused areas are `rules`, `content`, `carrier`, `player` and `artifacts`.
-The old `protocol` scope and trial/explorer commands were retired with their
-subsystems. None of the supported checks launches a recipient trial. Logs under
+None of these checks launches a recipient trial. Logs under
 `build/checks/` state actual test counts, failures, source identity and scope.
 
 The original reference distinguishes immediately recorded en-passant FEN targets
@@ -146,14 +145,14 @@ Read [architecture](architecture.md), [the grammar](format.md), the practical
 source moves separately from editorial metadata, native reconstruction separately
 from interpretation evidence, and exact predicates separately from heuristics.
 
-Work on a separately named candidate. Add a focused regression for a demonstrated
-risk, inspect critical intermediate states and compare the complete affected
-output. Do not update a hash merely to make qualification pass. Historical receipts
-refer to exact historical source; changing active code requires current evidence
-rather than retroactive alteration. Source changes require new source identity and
-all affected source/teaching/playback checks. Future research needs a separate scope and evidence from the immutable final set.
+Build each candidate in a fresh output directory. Add a focused regression for
+a demonstrated risk, inspect critical intermediate states and compare the
+complete affected output. Do not update a hash merely to make qualification
+pass. Historical receipts refer to their exact sources. Source changes require
+new source identities and all affected source, teaching and playback checks.
+Each recipient study needs its own declared inputs and conditions.
 
 The [release verification record](../release/verification.json) identifies the
-actual checks performed after curation, including a fresh source export without
-ignored/private/build inputs. It states the host and practical limits of those
-results rather than promising every future platform will emit identical wrappers.
+host, commands and measured results. To check a source release, unpack its
+archive into an empty directory and follow the clean checkout instructions
+above. The archive contains the tracked inputs needed for offline reproduction.

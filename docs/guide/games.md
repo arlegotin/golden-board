@@ -61,9 +61,9 @@ References: [source qualification](../history/experiments.md#source-qualificatio
 
 ## Source comparison boundary
 
-All64 supplied games passed original-SAN legal/state comparison. Every game stops
+All 64 supplied games passed original-SAN legal/state comparison. Every game stops
 on an active board; its score does not establish resignation, agreement or mate.
-The reference comparison explicitly projects392 immediately recorded en-passant
+The reference comparison explicitly projects 392 immediately recorded en-passant
 FEN targets where chess.js omits some unusable targets. This convention preserves
 source-state accounting; repetition still considers en passant only when a legal
 capture exists. [rules.py](../../src/golden_board/rules.py) owns that distinction.
@@ -71,4 +71,4 @@ capture exists. [rules.py](../../src/golden_board/rules.py) owns that distinctio
 `./gb check focused source` repeats original-SAN qualification and literal
 playback without modifying PGN or the accepted qualified input. Canonical order
 is a byte-content sort after membership validation; editorial ranking controls
-retention but is not carried as descriptive metadata. All64 games remain.
+retention but is not carried as descriptive metadata. All 64 games remain.

@@ -2,7 +2,8 @@
 
 Golden Board is a finished binary message. Its canonical PNG, TXT and
 BIN are exact views of the same 2048 × 2048 cells. The complete budget includes
-the bootstrap, five document bodies, inventory, framing/checks and zero reserve.
+the bootstrap, five document bodies, inventory, framing, checks and six unused
+bytes filled with zeros.
 The message preserves 146 teaching obligations and all 64 complete games.
 
 The implementation uses one Python pipeline, a qualified practical chess adapter,
@@ -22,7 +23,7 @@ message requires explicit authorization before adoption. Adoption updates the
 canonical forms, manifest, reader, reproduction checks and documentation together;
 historical recipient evidence remains bound to its original observations.
 
-The [guide](guide/README.md) explains the architecture, history and supported
+The [guide](guide/README.md) explains the architecture, lessons and supported
 commands. [Status](status.md) and the [verification summary](release/verification.json)
 state measured results and their scope. Documentation contains technical findings;
 private communications and operational records are not distribution material.

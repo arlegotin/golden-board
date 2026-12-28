@@ -1,115 +1,101 @@
-# Trials and experiments
+# What can a reader learn from the message?
 
-A decoder can recover correct bytes without understanding chess. A model can
-answer chess questions from pretraining without learning from a message. Golden
-Board investigated these separately; neither a hash match nor an articulate answer
-establishes the whole intended chain.
+Suppose a reader predicts every square of the final board correctly. Does that
+mean they know what a particular mark beside it means? There are two separate
+questions. A chess player may already know how to reach that position. And
+two interpretations of the mark may fit every example the reader has seen.
 
-## Three information conditions
+Golden Board uses large language models as readers to look for these gaps.
+The most informative responses include a prediction, the examples that support
+it and, sometimes, a second prediction under an equally plausible reading.
 
-| Condition | Supplied information | Supported question |
+## What readers receive
+
+| Question | Starting material | Evidence to look for |
 |---|---|---|
-| A: raw reconstruction | Delimited raw0/1, position count, neutral administration and permitted generic tools | Can the recipient discover the representation and extract checked content? |
-| B: interpretation | Exact A-recovered bodies through the generic mechanism, with assessment requests | Can it apply artifact-specific relations and distinguish rivals? |
-| C: guided use, historical | The modern aid with English controls | Does guided display/control behavior follow the artifact? |
+| Can a reader reconstruct the message? | A stream of bits, its length and neutral instructions | A submitted decoder that reproduces the boundaries and the contents when run in isolation |
+| Can a reader infer the conventions? | A decoded collection of pictures, tables, links and practice feedback | A proposed meaning tied to specific examples before any new problems appear |
+| Can a reader use that meaning? | Unseen cases with the teaching material still available | A first prediction, intermediate results and a way to distinguish competing readings |
 
-The complete chain is raw observation → submitted decoder → isolated rerun →
-checked recovered bytes → interpretation. Replacing a failed decoder's output
-with a developer-generated body breaks this chain. Native developer decoding
-remains useful engineering verification but is not independent recipient discovery.
+The [raw reconstruction studies](../history/experiments.md#raw-reconstruction)
+apply to the exact observations tested. In an end-to-end trial the decoder's own
+verified output must supply the material for interpretation. The teaching
+studies below start with a verified export from the project's decoder. This
+lets a reader investigate the examples even if they couldn't find the first
+byte of the message on their own.
 
-Fresh, continued, cooperative and notes/template-assisted sessions are different
-conditions. A new chat does not erase pretrained knowledge. Protocol numbers are
-not counts of independent experiments: some identify continuations, administration
-or unrun/superseded checkpoints. No total is invented here.
+A complete passive export includes practice answers, just as the message does.
+The assessment uses separate cases. Readers can use local computation and
+consult the supplied material throughout. They record an interpretation before
+seeing the cases, then submit their first answers before any guided questions.
+A later discovery is useful evidence of what helped. It leaves the first response
+on record.
 
-## What the historical investigations changed
+## What if the reader already knows chess?
 
-| Investigation | Observation and actual consequence | Public record |
-|---|---|---|
-| p0003 per-frame B | Eight returns reached limited transitions but no assessment; cumbersome delivery stopped, teaching question left open | [Stopped relay](../history/experiments.md#relay-and-passive-teaching) |
-| p0005 passive successor | Three committed source-bound cases passed under continued, prior-informed conditions | [Assessment](../history/experiments.md#relay-and-passive-teaching) |
-| Recovery integration | Different partial methods initially failed to compose; later declared cooperation succeeded | [Actual integration](../history/experiments.md#recovery-and-capacity) |
-| p31 assessment ambiguity | Three nulls involved an underdetermined forced-proof summary and omitted phase endpoints; this was distinct from the focused king-safety successor | [Later chronology](origins.md#interpretation-changed-the-teaching) |
-| p32–p35 king-safety branch | Scalar/specialized repairs left role and retained-state rivals | [Failed interpretation](../history/experiments.md#king-safety-and-retained-state) |
-| p36 general attempts | Six finite applications supported general attempted-move/both-side focal teaching | [Successor](../history/experiments.md#king-safety-and-retained-state) |
-| c0038 integrated campaign | Most component results were exact; a primary-view error and diagnostic defects left the campaign partial | [Disposition](../history/experiments.md#presentation-roles) |
-| p44 presentation successor | Prospectively corrected source/template contract supported a composed finite interpretation; original errors remained | [Findings](../history/experiments.md#presentation-roles) |
-| p46 complemented glyphs | Verified role/mask bindings and applications for the palette used in that trial, with declared inherited numeric evidence | [Glyph analysis](../history/experiments.md#glyphs-and-grammar) |
-| p47 simplified grammar | Actual current-format reconstruction analyzed before final layout adoption | [Analysis](../history/experiments.md#glyphs-and-grammar) |
-| p48 earlier layout | Unchanged submitted decoder reproduced the retained document bodies in all 16 clean presentations plus no-LF, refusing five invalid inputs | [Analysis](../history/experiments.md#raw-reconstruction), [conditions](../history/experiments.md#raw-reconstruction) |
+The [Turngaze study](turngaze.md) uses an invented game to test the same
+teaching methods on unfamiliar rules. Readers could predict new positions,
+yet still find two plausible meanings for a mark in a game record. The useful
+test for chess is to find a convention that even an experienced player has to
+learn from Golden Board itself.
 
-Old mixed p0023 was canceled by the clean-product scope change, never passed.
-The unrun p0037 guided checkpoint was superseded; it supplies no observed result.
-Successful later investigations do not erase failed hypotheses or old scores.
-[Origins](origins.md) places these branches in the complete development chronology.
+## Can you win, and does your proof hold up?
 
-## Historical raw reconstruction: what was actually checked
+White has a king on f3 and a queen on f4. Black has a lone king on g1.
+After **Kg3** and Black's only reply, **Kh1**, White has a choice. Consider
+the two proposals in [the mating lesson](lessons.md#exact-facts-and-useful-guidance).
 
-Recipient results refer to their recorded observations. The current bootstrap
-and rotated piece glyphs have native construction, extraction and image checks.
-The historical decoding results do not cover the current mating lesson or its
-revised lengths and checks.
+| Proposal | First move offered to White | Last move offered to White | Judgment |
+|---|---|---|---|
+| A | Qc1, checkmate | Qf1, checkmate | Accept |
+| B | Kf2, stalemate | Qf1, checkmate | Reject |
 
-The p0048 reconstruction used an unchanged submitted decoder in fresh
-default-deny OS sandboxes,
-with only each allowed observation, generic runtime and fresh output. Repository,
-truth, donors, prior outputs and network access were denied.
+These are alternative moves from the same position. Both proposals show the
+same checkmate last. White can force a win in either case by choosing Qf1.
+The second proposal also recommends a move that draws. A proof may leave out
+attacking moves, but every move it offers must work against every defense,
+including available draw claims.
 
-It found a unique normalization, a64-bit legend and separator, and derived the
-reflected CRC polynomial from worked shift transitions. Eight scope/init/final
-candidates and both byte orders were tested. All six section boundaries and the
-1395-byte zero reserve matched. Independent checks compared 32,249 decoded record
-projections/locations,773,976 original boundary bits and 469 animations containing
-11,445 complete states, including every anthology state. A correct final digest
-was therefore accompanied by intermediate-method evidence.
+You can find the pair in document 5, page 806, steps 28 and 29. Pages 704 and
+710 carry the branches. The [regression test](../../tests/test_advanced_course.py)
+checks the moves, results and identical last pictures.
 
-All16 transformation families and the no-final-LF case had already been selftested
-by the recipient. Their reruns establish finite conformance, not unseen-class
-generalization. The decoder encodes the learned grammar; it is not a general
-unknown-format inference system. Five particular invalid cases were refused;
-arbitrary malformed-input robustness is not established for that submitted method.
-Invalid runs may leave quarantined diagnostics, never accepted A-to-B content.
-The production decoder has separate strict validation checks.
+## How readers used the contrast
 
-Complete original tool history, model/mode and exclusive original information
-use could not be verified. These remain limits on attribution. Optional
-prior-informed chess analysis after binary extraction supplies no new learning
-or interpretation credit.
+Two sets of three fresh GPT-6 Pro sessions compared three complete versions of the
+lessons. Within each set, all readers received the same 28 new applications.
+The second set used different positions. Eight cases in each set were crucial.
+They offered a winning choice alongside a choice that failed, sometimes
+because a defense was missing further down the line.
 
-## The actual byte bridge and inherited interpretation
+| Examples available to the reader | First response to the eight mixed cases in each set |
+|---|---|
+| Two wins accepted, a draw beside a win rejected, as in Golden Board | Both readers rejected all eight incomplete or unsound proofs and cited the contrast before seeing the cases. |
+| Two wins accepted, two draws rejected | Both readers left all eight judgments open. |
+| No accepted pair of attacking choices and no mixed example | One reader accepted all eight because a win was available. The other left all eight open. |
 
-The [final bridge](../history/experiments.md#byte-bridge-and-interpretation) records that the five
-**actual received** A bodies initialized the unchanged generic mechanism.
-Developer bodies were comparison truth only. That bridge checked 4,535 frames,
-9,123 successful actions,757 atomic refusals, passive routes and 103 catalog roots.
-These are automated mechanism checks, not a new recipient B study.
+The comparison readers could also calculate the answer under the intended rule.
+Their uncertainty pinpointed a choice the lesson had left to them. The readers
+who saw the mixed example used it even when the unsuccessful choice came last
+or in the middle. Both also supplied the correct results and final boards for
+all 28 applications in their set.
 
-The historical [applicability findings](../history/experiments.md#byte-bridge-and-interpretation)
-reported retention of the earlier146-stratum composition through exact equality
-of all five bodies, required displayed/input/prerequisite slices,188 bindings and
-mechanism modules. The public summary describes the resulting scope and assistance
-limits; it does not include the original per-stratum evaluation rows.
-The [presentation findings](../history/experiments.md#presentation-roles) describe
-the prospective scoped closure rather than retrospectively passing c0038.
+## What the evidence supports
 
-The supported claim is continued, current-source, own-work/template-assisted
-finite A-to-B application. Prior chess/geometric hypotheses, source feedback,
-neutral routes and assessment vocabulary were admitted. Incomplete outer history
-and unknown original model/mode/exclusive use remain limitations. Literal source
-bindings and isolated executable derivation support the bounded findings; they do
-not prove instruction-caused acquisition or absence of all original outside help.
+These are observations from separate conversations with one reported model configuration.
+Each conversation supplies many related answers. The studies give evidence
+that a particular example helped readers choose between two meanings. Readers
+knew chess, had directions to the relevant material and could consult it while
+answering. Changing the example also changes visible features such as the number
+of winning lines. The two readers who saw the mixed example both had the middle
+slot in the planned order.
 
-## What remains unsupported
+Other readings can still fit the lesson. Checking only the first attacking
+choice gives the right judgment on both examples above. This is why the
+assessment varies the order. The results leave open how a chess novice would
+find the lesson, how much anyone retains, and what another intelligence could
+make of the whole square.
 
-No result establishes human learning or retention, universal alien comprehension,
-a population success rate, erased pretraining, wholly unassisted discovery,
-general damaged-input repair or arbitrary-format decoding. Earlier guided browser
-work concerned mediated plan/control conformance, not human usability. That aid
-is now removed; no guided product is advertised here.
-
-The public account summarizes technical outcomes and their limits in
-[development findings](../history/experiments.md). It is not a complete historical
-trial dataset. Current native tests and deterministic builds are independently
-available from this checkout; they do not rerun historical model investigations.
-Future experiments require separately declared information conditions and evidence.
+The [historical findings](../history/experiments.md) distinguish raw, continued,
+cooperative and guided work. The [verification record](../release/verification.json)
+covers reproducible engineering checks. It contains no model responses.

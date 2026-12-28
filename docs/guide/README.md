@@ -1,10 +1,8 @@
 # Guide to Golden Board
 
-Golden Board is both a finished binary message and the machinery used to construct
-and check it. The message assumes an intentional clean observation, basic arithmetic,
-pattern investigation and programming ability. It does not assume a shared language,
-conventional chess notation or a supplied decoder. Whether another intelligence
-would understand it remains unknown.
+How does a square of dots teach someone to play chess? Follow the first
+examples from numbers to pictures, then see how the same pictures let a
+reader try a move, investigate a mistake and replay a whole game.
 
 For a first reading, follow **message → bootstrap → format → lessons → games**.
 For implementation work, begin with **artifacts → architecture → build**.
@@ -20,11 +18,10 @@ For research context, read **origins → decisions → trials**.
 | [Artifacts](artifacts.md) | PNG/TXT/BIN authority, checksums, consistency and reproduction |
 | [Architecture](architecture.md) | Production modules, qualified inputs, algorithms and headless mechanism |
 | [Build and development](build.md) | Offline setup, checks, reproduction, inspection and maintenance |
-| [Origins and evolution](origins.md) | The surviving chronology and influential branches |
-| [Decisions and lessons learned](decisions.md) | Rejected alternatives, observed failures and reasons for the final design |
-| [Trials](trials.md) | Information conditions, actual results, evidence reuse and important limits |
+| [Why send a game?](origins.md) | Inspiration, assumptions about the reader and the choice of chess |
+| [Design decisions](decisions.md) | How feedback, game records and proofs fit in the square |
+| [Trials](trials.md) | What readers can infer from the examples and apply to new positions |
 | [Distribution](distribution.md) | Licences, source provenance and reproduction scope |
 
-The [development findings](../history/experiments.md) summarize consequential
-experiments, failures and limitations. Current code, artifacts and reproducible
-checks remain separate from the scope of historical model demonstrations.
+See [release status](../status.md) for verified contents and
+[historical findings](../history/experiments.md) for earlier investigations.

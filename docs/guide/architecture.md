@@ -64,15 +64,21 @@ facts against coherent legal state. [history_segments.py](../../src/golden_board
 shares literal prefix segments and adds explicit boundaries and continuations.
 It does not run chess inside the recipient mechanism. [course_move_packing.py](../../src/golden_board/course_move_packing.py)
 authors the explanation of move fields. [rehearsal_predicates.py](../../src/golden_board/rehearsal_predicates.py)
-remains active despite its historical name: the advanced course uses these exact
-predicate checks. The complete inventory is [coverage.toml](../../content/coverage.toml).
+checks the exact predicates used in the advanced course. The complete inventory
+is [coverage.toml](../../content/coverage.toml).
+
+For a mating proof the order of the branches determines which board the reader
+sees last. The builder preserves that order in `content/advanced/groups.json`
+and checks it when validating the lesson. The ordered moves in the document
+determine playback. Sorting the JSON keys can change the last board even when
+the judgment on the proof stays the same.
 
 [piece_glyphs.py](../../src/golden_board/piece_glyphs.py) applies the canonical
 5 × 5 masks at piece IDs 32–43, deriving each second-side mask by rotating its
 first-side counterpart 180°. [message_cleanup.py](../../src/golden_board/message_cleanup.py)
 removes only unused glyph definitions and specified unused metadata. It preserves
-semantic zero values, record IDs, actual frames and feedback. These are established
-steps in final generation, not release-preparation edits to the board.
+semantic zero values, record IDs, actual frames and feedback. The builder
+applies these steps before computing the inventory and section checks.
 
 ## Anthology and qualified derivatives
 
@@ -101,13 +107,8 @@ conversion only for two exact hashes. Historical presentation receipts bind the
 old codec/player and original presentation source bytes. Those originals now live
 in [inputs/qualified](../../inputs/qualified/manifest.json); their original path
 keys remain historical receipt identities. They are never imported as runtime.
-Moving the active headless imports did not requalify the old receipts: it preserved
-their original inputs and added full output regression checks.
-
-This is reproducibility from surviving exact inputs, not a claim that the modern
-build recreates every old research step. The retained source qualifier and game
-authoring functions let maintainers investigate or rebuild derivatives explicitly.
-They must produce new receipts rather than silently replacing accepted inputs.
+Current regression checks verify the resulting output. Rebuilding a qualified
+derivative requires a new receipt and separate checks of its source identity.
 
 ## Transport and raster
 
@@ -139,8 +140,5 @@ and [passive](../../mechanism/passive.mjs) export mechanical actions and complet
 passive routes. They contain no chess dependency, move generator, answer service
 or domain-specific inference. Accepted practice responses are carried data.
 
-These modules were moved byte-for-byte from the former interface directory.
-The browser interface and its dedicated packaging are outside the current source
-tree.
-Generic SVG generation remains useful as an inspection primitive. It is not a
-supported browser application. [Build](build.md) shows the headless interfaces.
+Use [the headless interfaces](build.md#inspect-and-operate-documents-offline)
+to inspect a frame or follow a sequence of actions locally.
