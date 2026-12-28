@@ -181,9 +181,9 @@ status = "authored"
 prerequisites = ["T4", "T9", "T11"]
 predicates = ["G1", "C2", "C3", "C4", "C5", "C6", "F1", "F2"]
 critical_strata = ["KQK_legal_worked_sequence", "KRK_legal_worked_sequence", "king_coordination_and_escape_control", "avoid_stalemate", "at_least_one_assessed_complete_reply_family", "all_defender_moves_and_current_draw_claims", "terminal_mate_leaves_for_forced_claim", "cooperative_path_not_forced_proof"]
-rival_prediction = "One cooperative line proves force; queen/rook alone supplies every safe king step; any no-move leaf is mate."
-heldout_generation = "Structurally new positions in the chosen bounded mating family; alternative legal replies and stalemate/active-leaf contrasts."
-required_intermediates = ["coherent_prefix", "all_relevant_reply_sets", "king_and_major_piece_occupancy", "escape_control", "finite_tree_and_terminal_leaf_outcomes"]
+rival_prediction = "One cooperative line proves force. A winning choice excuses an unsuccessful sibling. The major piece alone supplies every safe king step. Any no-move leaf is mate."
+heldout_generation = "Vary legal replies and move order in new positions. Test two wins, a winning branch beside a draw or active leaf, and an omitted defense inside a later choice."
+required_intermediates = ["coherent_prefix", "all_relevant_reply_sets", "king_and_major_piece_occupancy", "escape_control", "finite_tree_and_terminal_leaf_outcomes", "each_supplied_choice", "last_listed_position"]
 authoring_obligations = ["worked", "prediction_or_completion", "discriminating_contrast", "finite_practice_exact_feedback", "complete_passive_route"]
 assessment_obligations = ["positive", "negative_or_counterfactual", "structurally_new_transfer", "artifact_binding", "material_rival", "separate_predicate_per_stratum"]
 
@@ -226,6 +226,8 @@ required_intermediates = ["actual_recovered_collection_identity", "complete_ordi
 authoring_obligations = ["worked", "prediction_or_completion", "discriminating_contrast", "finite_practice_exact_feedback", "complete_passive_route"]
 assessment_obligations = ["positive", "negative_or_counterfactual", "structurally_new_transfer", "artifact_binding", "material_rival", "separate_predicate_per_stratum"]
 
+# Historical partial binding receipts. The complete current bindings, including
+# document hashes and step ranges, are in bindings.json at the build destination.
 [[authored_stratum]]
 family = "T0"
 stratum = "count_equality_order"

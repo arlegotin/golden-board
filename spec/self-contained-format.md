@@ -48,7 +48,7 @@ passive routes occupy25–28.
 Complete product pruning removes only glyph definitions unused by any frame or
 trace update in their local document. Numeric table values are not glyph refs.
 Visible glyph masks and all surviving IDs remain exact. Authoring removes the
-extra SHA fingerprint table 841 from document 5 and its trace 846 reference. CRC and
+extra SHA fingerprint table 848 from document 5 and its trace 853 reference. CRC and
 inventory integrity stay. Games directory columns, move/playback/schema tables,
 source proofs, response fields and semantic zero values remain.
 

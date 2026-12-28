@@ -67,7 +67,7 @@ class BootstrapBoundaryTests(unittest.TestCase):
 
     def test_parameter_fields_share_the_least_significant_bit_and_roundtrip_limits(self):
         candidate = self.authoring()
-        for used in (1,364,506509,507904):
+        for used in (1,364,506509,507898,507904):
             route = candidate.make_route(used, *bootstrap.example())
             p = draw.panel(route, 6, columns=32)
             for y, value, width, x in ((12,2048,16,32), (24,64,16,32),

@@ -20,6 +20,16 @@ class CleanBuildTests(unittest.TestCase):
             for name,section in (('generic',1),('foundation',3),('practical',4),('advanced',5)):
                 for rows in json.loads((dest/f'content/{name}/bindings.json').read_bytes()).values():
                     for row in rows:self.assertEqual(row['document_sha256'],r['documents'][str(section)]['sha256'])
+            # Replaying the saved developer input must preserve its final board.
+            from golden_board.advanced_cases import evaluate
+            groups = json.loads((dest/'content/advanced/groups.json').read_bytes())
+            query = next(q for g in groups for q in g['queries']
+                         if q['id'] == 'terminal_mate_leaves_for_forced_claim')
+            mixed = query['worked_variants'][1]
+            leaves = mixed['tree']['children']['f3g3']['children']['g1h1']['children']
+            self.assertEqual(list(leaves), ['g3f2', 'f4f1'])
+            self.assertEqual(evaluate(mixed, ROOT)['after'],
+                             evaluate(query['worked_variants'][0], ROOT)['after'])
             self.assertEqual(r['piece_glyph_style'],REVISION)
             self.assertEqual(r['piece_glyph_palette_sha256'],PALETTE_SHA256)
             self.assertEqual(r['game_count'],64)
@@ -36,7 +46,7 @@ class CleanBuildTests(unittest.TestCase):
                 '2': (93017, '931c1a8be0524d6bf24296015c1101021251a00fc5ac8a529115548d763c0eaa'),
                 '3': (35296, 'e455992fc5fea09abbfa6e62d7a1c86c3ad416bc6e93759727a2279d508b01d2'),
                 '4': (195452, '5803047e91c8e07bbdbb40140aaf912c938baa8d4f8b7a41bae3c9509567d2ce'),
-                '5': (169171, 'a2c1e3031d318da6513077db5a65e26ce350affa892c2feaa6e09be39d69d112'),
+                '5': (170560, '5dc167c7a7e652ee934ffb9d2645bad55588c9d8e7fd1612be9b3d7c4b8456c2'),
             }
             self.assertEqual(set(r['documents']), set(expected))
             for ident, (size, digest) in expected.items():
@@ -47,8 +57,8 @@ class CleanBuildTests(unittest.TestCase):
                     masks = tuple(bytes(records[i]['mask']).hex() for i in range(32, 44) if i in records)
                     self.assertEqual(masks, () if ident == '1' else EXPECTED_MASK_HEX)
             self.assertEqual(r['artifact_sha256'],
-                             '036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3')
-            self.assertEqual(r['reserve_bytes'],1395)
+                             'e9b036d488e2010bdc4115d80458620ae9a8f2ce84c57052183d4f464b7fee5e')
+            self.assertEqual(r['reserve_bytes'],6)
             self.assertEqual(sum(r['cell_ledger'].values()),4194304)
             self.assertTrue(r['player']['foundation']['passive_without_response'])
             self.assertTrue(r['player']['practical']['passive_without_response'])

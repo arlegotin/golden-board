@@ -246,7 +246,11 @@ resignation awards the asserted winner; agreement cannot be compelled, so neithe
 adds a stronger defense than the enumerated continuations. A full witness can
 explicitly record that omitted resignation is dominated by the same winning score.
 
-Every leaf must be actually closed with the asserted winning score under C4–C6.
+Every supplied continuation of the claimed winner must succeed, even when
+another choice mates. Every leaf must be closed with the asserted winning score
+under C4–C6. The summary shows the final node in the supplied traversal order.
+Its first field judges the entire witness. Its second field carries a present
+one for a verified win and is absent when the proof is unavailable.
 Every opponent child must have such a finite subtree; choose only supported
 attacker continuations. Missing reply, active leaf, invented history, assumed
 general deadness or unsupported leaf makes the proof incomplete. Interior KQK/

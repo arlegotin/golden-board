@@ -84,7 +84,7 @@ bootstrap strip, 6/6/3 move packing, shared literal history prefixes, and finall
 direct length-delimited checked sections. The fragmented intermediate still
 needed 2057 rows where only 1984 were available. The direct section layout
 fit actual complete content at 495,353/507,904 payload bytes. Subsequent teaching
-and final presentation refinements account for the final 506,509 bytes.
+and presentation refinements brought that layout to 506,509 bytes.
 The [complete-fit analysis](../history/experiments.md#complete-fit) distinguishes
 measured complete output from earlier estimates; see [decisions](decisions.md).
 
@@ -112,8 +112,8 @@ The first qualified local delivery was assembled and restored through offline re
 piece masks and unused carried metadata. Revision labels remained external development
 metadata; they are not hidden fields in the final square.
 
-Actual raw reconstruction and verified local delivery established the [canonical final state](artifacts.md),
-including the original PNG/TXT/BIN bytes.
+Historical raw reconstruction applies to the recorded observations.
+The [artifact manifest](artifacts.md) identifies the current PNG, TXT and BIN.
 
 The current repository retains the construction pipeline and headless mechanism
 without the former browser aid. Earlier guided-interface

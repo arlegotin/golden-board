@@ -17,7 +17,8 @@ from .piece_glyphs import apply_piece_glyphs,REVISION as PIECE_STYLE,PALETTE_SHA
 
 
 def sha(data):return hashlib.sha256(data).hexdigest()
-def write_json(path,value):path.write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
+def write_json(path,value,*,sort_keys=True):
+    path.write_text(json.dumps(value,indent=2,sort_keys=sort_keys)+'\n')
 
 
 def _audit(root,tool,request,destination):
@@ -58,7 +59,10 @@ def build_clean(root:Path,destination:Path):
         for name,product in (('generic',generic),('foundation',foundation),('practical',practical),('advanced',advanced)):
             folder=destination/'content'/name;folder.mkdir()
             (folder/'document.bin').write_bytes(product['document'])
-            for field in ('groups','cases','bindings','truth'):write_json(folder/(field+'.json'),product[field])
+            for field in ('groups','cases','bindings','truth'):
+                # Preserve ordered proof children when exporting authored inputs.
+                ordered = name == 'advanced' and field == 'groups'
+                write_json(folder/(field+'.json'),product[field],sort_keys=not ordered)
         cases=generic['cases']+foundation['cases']
         player={'foundation':_audit(root,'audit-course.mjs',{'documents':{str(i):documents[i].hex() for i in (1,3)},'cases':cases},destination/'player-foundation'),
             'practical':_audit(root,'audit-course.mjs',{'documents':{'4':documents[4].hex()},'cases':practical['cases']},destination/'player-practical'),

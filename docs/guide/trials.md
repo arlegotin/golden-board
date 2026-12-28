@@ -48,6 +48,8 @@ Successful later investigations do not erase failed hypotheses or old scores.
 
 Recipient results refer to their recorded observations. The current bootstrap
 and rotated piece glyphs have native construction, extraction and image checks.
+The historical decoding results do not cover the current mating lesson or its
+revised lengths and checks.
 
 The p0048 reconstruction used an unchanged submitted decoder in fresh
 default-deny OS sandboxes,

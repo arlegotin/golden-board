@@ -78,8 +78,14 @@ prove the best move.
 
 Mating instruction includes king-and-queen and king-and-rook methods, avoiding
 stalemate, and a finite assessed mating family. A played line demonstrates that
-the line works. A forced claim needs the relevant replies accounted for; a
-cooperative path alone does not prove it.
+the line works. A proof must cover every defense, including eligible draw
+claims. The attacking side may choose which moves to include. Each move it
+includes must win.
+
+Two examples start from the same position and show the same final checkmate.
+In one, both attacking choices mate. In the other, the first choice leads
+to stalemate. That draw invalidates the second proof even though the attacker
+still has a winning move.
 
 The move-check routine brings the subjects together: check the position and its
 history, the move's legality, the resulting king safety and tactical consequences,

@@ -286,6 +286,113 @@ process.stdout.write(JSON.stringify(out));
         self.assertTrue({'missing-defender-reply','active-leaf','nonwinning-leaf'}<=types)
         self.assertTrue(p['proofs']);self.assertTrue(p['contexts'])
 
+    def test_sibling_must_win_even_when_last_move_mates(self):
+        import chess
+        from golden_board.advanced_cases import evaluate, signature
+        from golden_board.course_practical import _decoded_frames, digits
+        from golden_board.document import decode_document
+
+        product = self.product()
+        doc = decode_document(product['document'])
+        queries = {q['id']:q for g in product['groups'] for q in g['queries']}
+        q = queries['terminal_mate_leaves_for_forced_claim']
+        case = next(c for c in product['cases'] if c['id'] == 'T13-1')
+        worked = _decoded_frames(doc, case['worked'])
+        pair = q['worked_variants'][:2]
+        self.assertEqual(pair[0]['prefix'], pair[1]['prefix'])
+        board = chess.Board()
+        for uci in pair[0]['prefix'].split():
+            board.push_uci(uci)
+        board.push_uci('f3g3')
+        self.assertEqual([m.uci() for m in board.legal_moves], ['g1h1'])
+        self.assertFalse(board.can_claim_draw())
+        board.push_uci('g1h1')
+        endpoints = []
+        for j, spec in enumerate(pair):
+            expected = [[1,1,0,5,1,0,2,0], [0,None,0,5,1,0,1,0]][j]
+            page = product['proofs'][str(spec['context_id'])]
+            records = doc['records']
+            node, arcs, domain, header = records[records[page]['display']]['data']
+            moves = records[arcs]['values']
+            self.assertEqual(moves[:14], [0,1,1,45,46,0,0,1,2,1,62,63,0,0])
+            self.assertEqual(moves[14:], [2,3,1,*[(37,58),(46,53)][j],0,0,2,4,1,37,61,0,0])
+            detail = _decoded_frames(doc, page)
+            for k, uci in enumerate((('f4c1','g3f2')[j], 'f4f1'), 3):
+                child = board.copy()
+                child.push_uci(uci)
+                stale = j == 1 and k == 3
+                self.assertEqual(child.is_checkmate(), not stale)
+                self.assertEqual(child.is_stalemate(), stale)
+                self.assertEqual(records[node]['values'][k*14+4:k*14+8],
+                                 [1,2,1,2] if stale else [1,1,1,0])
+            self.assertEqual(evaluate(spec, ROOT)['values'], expected)
+            summary = worked[28+j]
+            self.assertEqual(summary[234:238], digits(spec['context_id']))
+            self.assertEqual(summary[575], 6)
+            for row, v in enumerate(expected, 10):
+                start = 26*row
+                self.assertEqual(summary[start+3], 2 if v is None else 1)
+                self.assertEqual(summary[start+5:start+9], [0]*4 if v is None else digits(v))
+            end = [detail[-1][26*r+c] for r in range(8) for c in range(8)]
+            self.assertEqual(end, [summary[26*r+9+c] for r in range(8) for c in range(8)])
+            endpoints.append(end)
+        self.assertEqual(endpoints[0], endpoints[1])
+        reordered = json.loads(json.dumps(pair[1], sort_keys=True))
+        self.assertNotEqual(signature(reordered), signature(pair[1]))
+        self.assertEqual(evaluate(reordered, ROOT)['values'], evaluate(pair[1], ROOT)['values'])
+        self.assertNotEqual(evaluate(reordered, ROOT)['after'], evaluate(pair[1], ROOT)['after'])
+        scored = queries['at_least_one_assessed_complete_reply_family']['expected']
+        self.assertEqual(scored['values'], [1,1,0,6,1,0,2,0])
+        self.assertEqual(scored['detail']['nodes'][1]['domain'], ['g1f1','g1h1'])
+
+    def test_validation_rejects_reordered_siblings_in_authoring_data(self):
+        from golden_board.course_advanced import validate_advanced
+        product = deepcopy(self.product())
+        q = next(q for g in product['groups'] for q in g['queries']
+                 if q['id'] == 'terminal_mate_leaves_for_forced_claim')
+        spec = q['worked_variants'][1]
+        spec['tree'] = json.loads(json.dumps(spec['tree'], sort_keys=True))
+        with self.assertRaisesRegex(ValueError, 'order'):
+            validate_advanced(product, ROOT)
+
+    def test_only_the_qualified_directory_fingerprint_is_pruned(self):
+        from golden_board.anthology_input import load_anthology
+        from golden_board.document import decode_document, encode_document
+        from golden_board.message_cleanup import clean_document
+        fingerprint = hashlib.sha256(load_anthology(ROOT)[1]).digest()
+        self.assertEqual(fingerprint.hex(), '67c31dba910e678f6d9f05630b8bd17b4625b984b3acaa41d1e971dcfaae5d9c')
+        raw = self.product()['document']
+        doc = decode_document(raw)
+        clean, receipt = clean_document(raw, advanced=True, fingerprint=fingerprint)
+        self.assertEqual(receipt['removed_sha_tables'], [848])
+        restored = decode_document(clean)
+        restored['records'][848] = doc['records'][848]
+        restored['records'][853]['data'].insert(1,848)
+        self.assertEqual(restored, decode_document(clean_document(raw)[0]))
+        with self.assertRaisesRegex(ValueError, 'fingerprint'):
+            clean_document(raw, advanced=True, fingerprint=bytes(32))
+        for change in ('value', 'shape', 'duplicate', 'owner', 'order', 'shared', 'missing'):
+            d = deepcopy(doc)
+            records = d['records']
+            refs = records[853]['data']
+            if change == 'value':
+                records[848]['values'][0] ^= 1
+            if change == 'shape':
+                records[848].update(rows=2, cols=16)
+            if change == 'duplicate':
+                records[855] = dict(records[848], id=855)
+            if change == 'owner':
+                records[854]['display'] = records[710]['display']
+            if change == 'order':
+                refs.reverse()
+            if change == 'shared':
+                records[records[710]['display']]['data'].append(848)
+            if change == 'missing':
+                refs.remove(848)
+            data = encode_document(d['entries'], list(records.values()))
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'fingerprint'):
+                clean_document(data, advanced=True, fingerprint=fingerprint)
+
     def test_unavailable_is_not_false_or_a_ranked_move(self):
         p=self.product();qs={q['id']:q for g in p['groups'] for q in g['queries']}
         for name in ('rough_scale1_3_3_5_9_not_advantage','legal_alternative_not_automatically_bad','shown_finite_comparison_only'):

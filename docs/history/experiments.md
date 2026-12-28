@@ -92,8 +92,8 @@ intermediate still required 2057 rows where only 1984 were available. Replacing
 that framing with direct length-delimited sections fit the then-complete content
 at 495,353 of 507,904 payload bytes.
 
-Later teaching and presentation refinements produced the final 506,509 used bytes
-and 1395 zero reserve bytes. No selected game was cut. The final capacity ledger
+The earlier layout used 506,509 payload bytes and had 1395 zero reserve
+bytes. No selected game was cut. The complete capacity ledger
 counts the bootstrap, inventory, five bodies, six section headers/checks and reserve.
 Measured complete output, not a partial fixture, establishes this fit.
 
@@ -142,8 +142,8 @@ and playback remain. A complete miniature demonstrates the resulting grammar.
 
 The final square has 32 panels of 64×64 cells in one 2048×64 strip. Payload begins
 at packed byte 16,384. The five document bodies carry representation, anthology,
-foundation, practical and advanced material. Their combined body size is 506,181
-bytes; inventory and six checked envelopes bring used payload to 506,509.
+foundation, practical and advanced material. Their combined body size is 507,570
+bytes. The inventory and six checked envelopes bring used payload to 507,898.
 The total artifact is 524,288 packed bytes and exactly 4,194,304 cells.
 
 Documentation crops preserve every panel cell. White gutters help the human guide;

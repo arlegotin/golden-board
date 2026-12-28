@@ -2,22 +2,22 @@
   "side": 2048,
   "bits": 4194304,
   "payload_offset": 16384,
-  "used_payload_bytes": 506509,
-  "reserve_bytes": 1395,
+  "used_payload_bytes": 507898,
+  "reserve_bytes": 6,
   "forms": {
     "bin": {
       "bytes": 524288,
-      "sha256": "036acfa10bdc8fa217bf78f529963123a32be0b618400430d97426b6ebec85c3",
+      "sha256": "e9b036d488e2010bdc4115d80458620ae9a8f2ce84c57052183d4f464b7fee5e",
       "path": "GOLDEN-BOARD.bin"
     },
     "txt": {
       "bytes": 4194305,
-      "sha256": "ec1fdb24e49b0b27179da31d77ae904b55b5f720d6e0d163adcf57828c2ebf27",
+      "sha256": "937958b402e9754be6321e7f9bb0e109b3eecbe91a6548a71d5d58ad82ab16e0",
       "path": "GOLDEN-BOARD.txt"
     },
     "png": {
-      "bytes": 127058,
-      "sha256": "c34bd9af13279f87a9bbaf2a66d010b8331de1ef3f290f267d10f89152169043",
+      "bytes": 127441,
+      "sha256": "323262fbb5a99e62db70d3666dcc3a6ea39a22914c179c2c9bfa21a18664932c",
       "path": "GOLDEN-BOARD.png"
     }
   },
@@ -39,8 +39,8 @@
       "sha256": "5803047e91c8e07bbdbb40140aaf912c938baa8d4f8b7a41bae3c9509567d2ce"
     },
     "5": {
-      "bytes": 169171,
-      "sha256": "a2c1e3031d318da6513077db5a65e26ce350affa892c2feaa6e09be39d69d112"
+      "bytes": 170560,
+      "sha256": "5dc167c7a7e652ee934ffb9d2645bad55588c9d8e7fd1612be9b3d7c4b8456c2"
     }
   },
   "bootstrap_layout": "bootstrap-field-boundaries-2",

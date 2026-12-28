@@ -273,6 +273,13 @@ def validate_advanced(product,root):
     # cover shared-author semantic risk; byte parity alone is not that evidence.
     for key in expected:
         if product.get(key)!=expected[key]:raise ValueError('Wrong carried advanced '+key)
+    # Dict equality ignores sibling order even when the displayed end changes.
+    def proof_order(groups):
+        return [signature(s) for group in groups for q in group['queries']
+                for s in (q['worked_input'], q['input'], *q['worked_variants'])
+                if s['op'] == 'proof']
+    if proof_order(product['groups']) != proof_order(expected['groups']):
+        raise ValueError('Wrong advanced proof traversal order.')
     required={s for f in tomllib.loads((root/'content/coverage.toml').read_text())['family'][11:] for s in f['critical_strata']}
     if set(product['bindings'])!=required:raise ValueError('Missing or false advanced stratum binding.')
     document=decode_document(product['document']);reached=passive_reachable(product['document'])

@@ -38,9 +38,9 @@ These are the measured sizes of the complete current release.
 |---|---:|---:|
 | Bootstrap | 16,384 | 131,072 |
 | Inventory | 268 | 2,144 |
-| Five document bodies | 506,181 | 4,049,448 |
+| Five document bodies | 507,570 | 4,060,560 |
 | Six section headers and checks | 60 | 480 |
-| Unused reserve | 1,395 | 11,160 |
+| Unused reserve | 6 | 48 |
 | **Total** | **524,288** | **4,194,304** |
 
 There is no space outside this count that the recipient needs to read the message.
@@ -53,7 +53,7 @@ passive routes and game playback.
 | 2 | All 64 complete games and their playback | 93,017 |
 | 3 | Board, pieces, movement and king safety | 35,296 |
 | 4 | Special moves, history, endings and game reading | 195,452 |
-| 5 | Tactical and pawn relations, mating, guidance and exploration | 169,171 |
+| 5 | Tactical and pawn relations, mating, guidance and exploration | 170,560 |
 
 Document numbers identify storage. The learning sequence starts with 1, then
 3, 4 and 5; document 2 is the anthology. The [lesson map](lessons.md) explains

@@ -29,7 +29,12 @@ def facts(prefix,kind,**values):return coherent('facts',prefix,kind=kind,**value
 def routine(spec):return {**spec,'op':'routine','request_op':spec['op']}
 def anthology(ordinal,ply,seeks=()):return {'op':'anthology','ordinal':ordinal,'ply':ply,'seeks':list(seeks)}
 
-def signature(spec):return json.dumps({k:v for k,v in spec.items() if k not in ('history_id','other_history_id','context_id')},sort_keys=True,separators=(',',':'))
+def signature(spec):
+    fields = {k:v for k,v in spec.items() if k not in ('history_id','other_history_id','context_id')}
+    # Sibling order determines the last displayed position. Keep the stable
+    # context ordering and distinguish trees differing only in traversal.
+    return (json.dumps(fields,sort_keys=True,separators=(',',':')),
+            json.dumps(spec.get('tree'),separators=(',',':')))
 
 def _result(before,values,detail,after=None,marks=()):
     return {'before':before,'after':after,'values':values,'marks':sorted(set(marks)),'detail':detail}
@@ -190,7 +195,16 @@ def queries(root):
         [schedule('','a2a4 h7h5 a4a5 h8h6 a5a6 h6a6')],target=2)
     add('T12','first_promotion_not_forced_win',schedule(f['pawn'],kfast),schedule(f['pawn'],kslow),
         [schedule(f['historical_race'],'e6f7 b2b1q f5b1 c7d7'),schedule(f['historical_race'],'d7d8q c7d8 e6f7 b2b1q f5b1')],target=7)
-    qproof=certificate(f['queen']);ppr=certificate(f['queen_practice'],mating_tree('f4g3'))
+    qproof=certificate(f['queen'])
+    # Both certificates end on the same mate. In the second one, the
+    # preceding supplied choice leaves the defender stalemated.
+    def queen_choices(first):
+        finishes = {first: {}, 'f4f1': {}}
+        tree = {'children': {'f3g3': {'children': {'g1h1': {'children': finishes}}}}}
+        return certificate(f['queen_practice'], tree)
+
+    ppr = queen_choices('f4c1')
+    mixed = queen_choices('g3f2')
     missing=mating_tree();del missing['children']['h4g3']['children']['g1h1']
     incomplete=certificate(f['queen'],missing);active=certificate(f['queen'],{})
     stale=certificate(f['queen'],{'children':{'h4h3':{}}})
@@ -202,11 +216,11 @@ def queries(root):
     add('T13','KRK_legal_worked_sequence',schedule(f['rook'],'c3b3 b1a1 h2h1'),schedule(f['rook'],'c3b3 b1c1 h2h1 c1d2'))
     add('T13','king_coordination_and_escape_control',facts(f['queen'],'king'),facts(f['rook'],'king'),[qproof,ppr],target=2)
     add('T13','avoid_stalemate',schedule(f['queen'],'h4h3'),schedule(f['queen'],'h4g3 g1h1 g3g2'),[stale],target=5)
-    add('T13','at_least_one_assessed_complete_reply_family',qproof,ppr,[incomplete,active])
+    add('T13','at_least_one_assessed_complete_reply_family',ppr,qproof,[incomplete,active])
     add('T13','all_defender_moves_and_current_draw_claims',qproof,claims,
         [claims,certificate(CYCLE*2,{'children':{'claim:threefold':{}}},winner=1),ppr,clockproof])
     add('T13','terminal_mate_leaves_for_forced_claim',qproof,stale,
-        [active,stale,certificate(f['queen'],winner=1)],target=1)
+        [ppr,mixed,active,stale,certificate(f['queen'],winner=1)],target=1)
     rooktree={'children':{'c3b3':{'children':{'b1a1':{'children':{'h2h1':{}}}}}}}
     add('T13','cooperative_path_not_forced_proof',certificate(f['rook'],rooktree,1),ppr,[qproof])
     a='e2e4 e7e5';b=a+' g1f3 b8c6'
